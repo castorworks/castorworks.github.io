@@ -12,14 +12,14 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">
-<link rel="icon" href="/screenshoteasy/icon.png">
+<link rel="icon" href="{icon_url}">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <main>
 <header>
-<img src="/screenshoteasy/icon.png" alt="">
-<div><h1>ScreenshotEasy</h1><p>{tagline}</p></div>
+<img src="{icon_url}" alt="">
+<div><h1>{app_name}</h1><p>{tagline}</p></div>
 </header>
 <nav>
 <a href="{support_url}"{support_current}>{support_label}</a>
@@ -36,7 +36,7 @@ PAGE = """<!doctype html>
 
 TEXT = {
     "en": dict(
-        lang="en", tagline="Capture, annotate, pin, and recognize text on your Mac",
+        app_name="ScreenshotEasy", lang="en", tagline="Capture, annotate, pin, and recognize text on your Mac",
         support_label="Support", privacy_label="Privacy Policy", other_label="简体中文", other_lang="zh-Hans",
         support_title="ScreenshotEasy Support", support_description="Help and contact for ScreenshotEasy, a screenshot tool for macOS.",
         privacy_title="ScreenshotEasy Privacy Policy", privacy_description="ScreenshotEasy does not collect, transmit, or share any data.",
@@ -83,7 +83,7 @@ TEXT = {
 </div>""",
     ),
     "zh": dict(
-        lang="zh-Hans", tagline="Mac 上的截图、标注、钉图与文字识别工具",
+        app_name="ScreenshotEasy", lang="zh-Hans", tagline="Mac 上的截图、标注、钉图与文字识别工具",
         support_label="技术支持", privacy_label="隐私政策", other_label="English", other_lang="en",
         support_title="ScreenshotEasy 技术支持", support_description="macOS 截图工具 ScreenshotEasy 的使用帮助与联系方式。",
         privacy_title="ScreenshotEasy 隐私政策", privacy_description="ScreenshotEasy 不收集、不传输、不共享任何数据。",
@@ -133,6 +133,117 @@ TEXT = {
 
 ROOTS = {"en": "/screenshoteasy/", "zh": "/screenshoteasy/zh/"}
 
+HYPERITS_SECURITY_TEXT = {
+    "en": dict(
+        app_name="Hyperits Security", lang="en", tagline="Vulnerability alerts for the components you follow",
+        support_label="Support", privacy_label="Privacy Policy", other_label="简体中文", other_lang="zh-Hans",
+        support_title="Hyperits Security Support",
+        support_description="Help with Hyperits Security accounts, component subscriptions, and notifications.",
+        privacy_title="Hyperits Security Privacy Policy",
+        privacy_description="How Hyperits Security handles account, subscription, and device information.",
+        support=f"""<h2>Getting started</h2>
+<p>Use <strong>Radar</strong> to browse public vulnerability notices. Sign in to save your subscriptions and sync your inbox across the app, WeChat Mini Program, and <a href="https://cve.holdon.work/">web portal</a>.</p>
+
+<h2>Common questions</h2>
+<h3>How do I sign in?</h3>
+<p>On iPhone or iPad, use Sign in with Apple or an app login code from the WeChat Mini Program. On Android, use the Mini Program login code. If you already use the Mini Program and want to use Apple sign-in for the same account, choose the option to link your existing account when you sign in.</p>
+
+<h3>How do I follow a component?</h3>
+<p>Open <strong>Subscriptions</strong> and add a component. If several entries share a name, choose the vendor you use. Enter a version to check that release or leave it blank to follow all versions.</p>
+
+<h3>Where do alerts appear?</h3>
+<p>Matched vulnerability notifications appear in the app’s inbox. To receive device alerts, enable native push in the app’s settings and allow notifications in the device’s settings.</p>
+
+<h3>How do I delete my account?</h3>
+<p>While signed in on iPhone or iPad, open <strong>Settings → Delete Account</strong>. If asked to sign in again, use the same account, then return to Settings and confirm the deletion. This permanently removes your shared account, subscriptions, inbox, and linked devices and ends your sign-in sessions across the apps, Mini Program, and web portal.</p>
+
+<div class="contact">
+<h2>Contact support</h2>
+<p>Email <a href="mailto:{EMAIL}">{EMAIL}</a>. For troubleshooting, include your platform, app version, and the steps to reproduce the issue. Leave passwords, login codes, and account tokens out of your message.</p>
+</div>""",
+        privacy=f"""<h2>Privacy Policy</h2>
+<p>Last updated: December 9, 2026</p>
+<p>Chongqing Hyperits Network Technology Co., Ltd. operates Hyperits Security, a service for following software vulnerabilities. This policy covers the iOS and Android apps, the WeChat Mini Program, and the web portal.</p>
+
+<h2>Information we process and why</h2>
+<ul>
+<li><strong>Account and sign-in information.</strong> We use a WeChat account identifier or a hashed Apple account identifier to recognize your account. When you link sign-in methods, we associate them with the same account. We use temporary login codes and session credentials to authenticate you. If you set an account nickname, we save it for display.</li>
+<li><strong>Subscriptions and settings.</strong> We save the components, vendors, versions, and labels you choose, along with your language and notification preferences. We use these settings to match public vulnerability records and sync your subscriptions, inbox, and read status across signed-in devices.</li>
+<li><strong>Push notification information.</strong> If you enable native push, we use an app installation identifier and the device push token to send notifications to that installation.</li>
+<li><strong>Service operations and support.</strong> The service records request and error information to run and troubleshoot the application. If you contact support, we use your email address and the information you provide to respond.</li>
+</ul>
+<p>You can browse public vulnerability information without signing in on the mobile apps and web portal. The apps store preferences such as your selected language on your device. When you sign in, the app keeps a session credential so you can stay signed in.</p>
+
+<h2>Sign-in and push providers</h2>
+<p>WeChat and Apple help verify sign-ins, according to the method you choose. If you turn on device notifications, Apple Push Notification service on iOS or Google Firebase Cloud Messaging on Android processes the destination token and notification content to deliver those alerts.</p>
+
+<h2>Managing your information</h2>
+<p>You can remove subscriptions and individual inbox items in the app. You can turn off push in the app or change notification permissions in your device settings. We keep account and subscription information to provide the service and respond to support requests.</p>
+
+<h2>Deleting your account</h2>
+<p>In the iPhone or iPad app, open <strong>Settings → Delete Account</strong>. If you are asked to sign in again, use the same account before confirming deletion. We delete the shared account and its subscriptions, inbox, and device registrations, and end its sign-in sessions. This applies across the apps, Mini Program, and web portal. Support correspondence is kept separately from the account. After deletion, if you used Sign in with Apple, follow <a href="https://support.apple.com/en-ie/102571">Apple’s instructions to stop using Sign in with Apple</a> for Hyperits Security.</p>
+
+<div class="contact">
+<h2>Privacy contact</h2>
+<p>For questions about this policy or requests about your account data, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+</div>""",
+    ),
+    "zh": dict(
+        app_name="海狸安管", lang="zh-Hans", tagline="关注你使用的组件，接收匹配的漏洞提醒",
+        support_label="技术支持", privacy_label="隐私政策", other_label="English", other_lang="en",
+        support_title="海狸安管技术支持", support_description="海狸安管账号、组件订阅与通知的使用帮助。",
+        privacy_title="海狸安管隐私政策", privacy_description="了解海狸安管如何处理账号、订阅与设备信息。",
+        support=f"""<h2>开始使用</h2>
+<p>在<strong>雷达</strong>浏览公开漏洞。登录后可保存订阅，并在客户端、微信小程序和<a href="https://cve.holdon.work/">网页门户</a>同步收件箱。</p>
+
+<h2>常见问题</h2>
+<h3>怎么登录？</h3>
+<p>iPhone 和 iPad 支持使用 Apple 登录或微信小程序的 App 登录码。Android 使用小程序登录码。如果你已经使用小程序，想用 Apple 登录同一个账号，请在登录时选择关联已有账号。</p>
+
+<h3>怎么关注组件？</h3>
+<p>打开<strong>订阅</strong>并添加组件。如果有同名条目，请选择你使用的厂商。填入版本可以关注该版本的漏洞，留空则关注该组件的全部版本。</p>
+
+<h3>在哪里查看提醒？</h3>
+<p>匹配的漏洞会显示在应用的收件箱中。如需接收设备提醒，请在应用设置中开启本机推送，并在系统设置中授权通知。</p>
+
+<h3>怎么删除账号？</h3>
+<p>在 iPhone 或 iPad 登录后，进入<strong>设置 → 删除账号</strong>。如果系统要求重新登录，请登录同一个账号，回到设置并确认删除。删除会永久移除客户端、小程序和网页门户共用的账号、订阅、收件箱与设备绑定，并结束该账号的登录会话。</p>
+
+<div class="contact">
+<h2>联系我们</h2>
+<p>请发邮件到 <a href="mailto:{EMAIL}">{EMAIL}</a>。遇到问题时可附上使用的平台、应用版本和复现步骤。邮件里请勿发送密码、登录码或账号令牌。</p>
+</div>""",
+        privacy=f"""<h2>隐私政策</h2>
+<p>最后更新：2026 年 12 月 9 日</p>
+<p>海狸安管是用于关注软件漏洞的服务，由 Chongqing Hyperits Network Technology Co., Ltd. 运营。本政策适用于 iOS 和 Android 客户端、微信小程序和网页门户。</p>
+
+<h2>处理的信息及用途</h2>
+<ul>
+<li><strong>账号和登录信息。</strong>我们使用微信账号标识或经过哈希处理的 Apple 账号标识来识别你的账号。你关联登录方式时，我们会将不同的登录方式关联到同一个账号。一次性登录码和会话凭据用于验证登录。如果你设置了昵称，我们会保存它用于显示。</li>
+<li><strong>订阅和设置。</strong>我们保存你选择的组件、厂商、版本、备注、语言和通知偏好，用于匹配公开漏洞，并在已登录的设备间同步订阅、收件箱和已读状态。</li>
+<li><strong>推送通知信息。</strong>如果你开启本机推送，我们使用应用安装标识和设备推送令牌，将提醒发送到对应设备。</li>
+<li><strong>服务运行和技术支持。</strong>服务会记录请求与错误信息，用于运行和排查问题。你联系我们时，我们使用你的邮件地址和你主动提供的信息回复请求。</li>
+</ul>
+<p>你可以在移动客户端或网页门户免登录浏览公开漏洞信息。应用在设备上保存语言等设置。登录后，应用会保存会话凭据以维持登录状态。</p>
+
+<h2>登录和推送服务</h2>
+<p>微信和 Apple 会根据你选择的方式协助验证登录。如果你开启设备通知，iOS 使用 Apple 推送通知服务，Android 使用 Google Firebase Cloud Messaging。相应服务会处理目标设备的推送令牌和送达通知所需的内容。</p>
+
+<h2>管理你的信息</h2>
+<p>你可以在应用中移除订阅或单条收件箱消息，也可以关闭本机推送或在系统设置中更改通知权限。我们保留提供服务和处理支持请求所需的账号及订阅信息。</p>
+
+<h2>删除账号</h2>
+<p>在 iPhone 或 iPad 客户端，进入<strong>设置 → 删除账号</strong>。如果系统要求重新登录，请使用同一个账号后再确认删除。我们会删除共享账号及其订阅、收件箱与设备绑定，并结束该账号的登录会话。删除对客户端、小程序和网页门户同时生效。支持邮件独立于共享账号保存。如果你使用过 Apple 登录，删除后请按 <a href="https://support.apple.com/zh-cn/102571">Apple 的指引停止对海狸安管使用 Apple 登录</a>。</p>
+
+<div class="contact">
+<h2>隐私联系渠道</h2>
+<p>如对本政策有疑问，或需要处理账号数据，请发邮件到 <a href="mailto:{EMAIL}">{EMAIL}</a>。</p>
+</div>""",
+    ),
+}
+
+HYPERITS_SECURITY_ROOTS = {"en": "/hyperits-security/", "zh": "/hyperits-security/zh/"}
+
 
 def write(path: str, content: str) -> None:
     file = Path(__file__).parent / path.strip("/") / "index.html"
@@ -140,19 +251,25 @@ def write(path: str, content: str) -> None:
     file.write_text(content, encoding="utf-8")
 
 
-for language, text in TEXT.items():
-    other = "zh" if language == "en" else "en"
-    for kind in ("support", "privacy"):
-        suffix = "" if kind == "support" else "privacy/"
-        write(ROOTS[language] + suffix, PAGE.format(
-            lang=text["lang"], title=text[f"{kind}_title"], description=text[f"{kind}_description"],
-            tagline=text["tagline"], body=text[kind], copyright=COPYRIGHT,
-            support_url=ROOTS[language], support_label=text["support_label"],
-            support_current=' aria-current="page"' if kind == "support" else "",
-            privacy_url=ROOTS[language] + "privacy/", privacy_label=text["privacy_label"],
-            privacy_current=' aria-current="page"' if kind == "privacy" else "",
-            other_url=ROOTS[other] + suffix, other_lang=text["other_lang"], other_label=text["other_label"],
-        ))
+def write_app_pages(texts, roots, icon_url, *, support_suffix=""):
+    suffixes = {"support": support_suffix, "privacy": "privacy/"}
+    for language, text in texts.items():
+        other = "zh" if language == "en" else "en"
+        for kind, suffix in suffixes.items():
+            write(roots[language] + suffix, PAGE.format(
+                lang=text["lang"], title=text[f"{kind}_title"], description=text[f"{kind}_description"],
+                app_name=text["app_name"], icon_url=icon_url,
+                tagline=text["tagline"], body=text[kind], copyright=COPYRIGHT,
+                support_url=roots[language] + support_suffix, support_label=text["support_label"],
+                support_current=' aria-current="page"' if kind == "support" else "",
+                privacy_url=roots[language] + "privacy/", privacy_label=text["privacy_label"],
+                privacy_current=' aria-current="page"' if kind == "privacy" else "",
+                other_url=roots[other] + suffix, other_lang=text["other_lang"], other_label=text["other_label"],
+            ))
+
+
+write_app_pages(TEXT, ROOTS, "/screenshoteasy/icon.png")
+write_app_pages(HYPERITS_SECURITY_TEXT, HYPERITS_SECURITY_ROOTS, "/hyperits-security/icon.png", support_suffix="support/")
 
 (Path(__file__).parent / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
@@ -168,6 +285,7 @@ for language, text in TEXT.items():
 <ul>
 <li><a href="/zuneyra/">Zuneyra</a>: your personal offline music collection</li>
 <li><a href="/screenshoteasy/">ScreenshotEasy</a>: capture, annotate, pin, and recognize text on your Mac</li>
+<li><a href="/hyperits-security/support/">Hyperits Security / 海狸安管</a>: vulnerability alerts for the components you follow</li>
 </ul>
 <footer>{COPYRIGHT}</footer>
 </main>
