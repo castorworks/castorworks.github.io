@@ -143,8 +143,8 @@ HYPERITS_SECURITY_TEXT = {
         privacy_title="Hyperits Security Privacy Policy",
         privacy_description="How Hyperits Security handles account, subscription, and device information.",
         deletion_label="Delete Account",
-        deletion_title="Delete Your Hyperits Security Account and Data",
-        deletion_description="Request deletion of your Hyperits Security account and associated data by email, even after uninstalling the app.",
+        deletion_title="Hyperits Security Account and Data Deletion",
+        deletion_description="Request deletion of your Hyperits Security account or selected app data by email, even after uninstalling the app.",
         support=f"""<h2>Getting started</h2>
 <p>Use <strong>Radar</strong> to browse public vulnerability notices. Sign in to save your subscriptions and sync your inbox across the app, WeChat Mini Program, and <a href="https://cve.holdon.work/">web portal</a>.</p>
 
@@ -193,21 +193,28 @@ HYPERITS_SECURITY_TEXT = {
 <h2>Privacy contact</h2>
 <p>For questions about this policy or requests about your account data, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </div>""",
-        deletion=f"""<h2>Delete your Hyperits Security account and data</h2>
-<p>You can request deletion of your shared account by email, even after uninstalling the app.</p>
+        deletion=f"""<h2>Delete your Hyperits Security account or data</h2>
+<p>You can email us to delete your shared account and its data, or to delete specific app data while keeping your account. You can send either request after uninstalling the app.</p>
 
 <div class="contact">
 <h2>Request deletion by email</h2>
-<p><a href="mailto:{EMAIL}?subject={quote('Hyperits Security account deletion')}">Email an account deletion request</a> to {EMAIL}.</p>
+<ul>
+<li><a href="mailto:{EMAIL}?subject={quote('Hyperits Security account deletion')}">Email a request to delete my account and data</a></li>
+<li><a href="mailto:{EMAIL}?subject={quote('Hyperits Security selected data deletion')}">Email a request to delete specific data and keep my account</a></li>
+</ul>
+<p>Both requests go to {EMAIL}.</p>
 <ol>
-<li>Ask to delete your Hyperits Security account. Include your account nickname if you remember it, the platform you used, and whether you signed in with WeChat or Apple. If you can no longer sign in, mention that in your email.</li>
-<li>Support will reply to verify that you control the account before deleting it. Your nickname helps us locate the account. Leave passwords, one-time login codes, and account or push tokens out of your email.</li>
+<li>Say whether you want to delete the whole account or specific data. For specific data, describe which component subscriptions, inbox messages, or notification device registrations you want removed.</li>
+<li>Tell us which platform and sign-in method (WeChat or Apple) you used. Include your nickname if you remember it, and let us know if you can no longer sign in.</li>
+<li>Support will reply to verify that you control the account and confirm what to delete. Leave passwords, one-time login codes, and account or push tokens out of your email.</li>
 <li>Support will confirm when your request is complete.</li>
 </ol>
 </div>
 
 <h2>What gets deleted</h2>
-<p>Deletion permanently removes your account and its linked sign-in identifiers, component subscriptions and preferences, inbox and read history, device registrations, and sign-in sessions. It applies across the Android and iOS apps, WeChat Mini Program, and web portal.</p>
+<p><strong>Whole account.</strong> We permanently remove your account and its linked sign-in identifiers, component subscriptions and preferences, inbox and read history, device registrations, and sign-in sessions.</p>
+<p><strong>Specific data.</strong> We remove the data you identify in your request. Your shared account remains active.</p>
+<p>Deletion applies to the shared data across the Android and iOS apps, WeChat Mini Program, and web portal.</p>
 <p>Support correspondence is stored separately from your account. The <a href="/hyperits-security/privacy/">Privacy Policy</a> explains how we use this correspondence.</p>""",
     ),
     "zh": dict(
@@ -216,8 +223,8 @@ HYPERITS_SECURITY_TEXT = {
         support_title="海狸安管技术支持", support_description="海狸安管账号、组件订阅与通知的使用帮助。",
         privacy_title="海狸安管隐私政策", privacy_description="了解海狸安管如何处理账号、订阅与设备信息。",
         deletion_label="删除账号",
-        deletion_title="删除海狸安管账号及相关数据",
-        deletion_description="通过电子邮件申请删除海狸安管账号及相关数据，已卸载应用也可以发起申请。",
+        deletion_title="删除海狸安管账号或数据",
+        deletion_description="通过电子邮件申请删除海狸安管账号或指定的应用数据，已卸载应用也可以发起申请。",
         support=f"""<h2>开始使用</h2>
 <p>在<strong>雷达</strong>浏览公开漏洞。登录后可保存订阅，并在客户端、微信小程序和<a href="https://cve.holdon.work/">网页门户</a>同步收件箱。</p>
 
@@ -266,21 +273,28 @@ HYPERITS_SECURITY_TEXT = {
 <h2>隐私联系渠道</h2>
 <p>如对本政策有疑问，或需要处理账号数据，请发邮件到 <a href="mailto:{EMAIL}">{EMAIL}</a>。</p>
 </div>""",
-        deletion=f"""<h2>删除海狸安管账号及相关数据</h2>
-<p>即使已经卸载应用，你也可以发邮件申请删除共享账号。</p>
+        deletion=f"""<h2>删除海狸安管账号或数据</h2>
+<p>你可以发邮件申请删除整个共享账号及其数据，也可以保留账号，只删除指定数据。即使已经卸载应用，这两类申请都可以通过邮件发起。</p>
 
 <div class="contact">
 <h2>发邮件申请删除</h2>
-<p><a href="mailto:{EMAIL}?subject={quote('海狸安管账号删除申请')}">发送账号删除申请</a>至 {EMAIL}。</p>
+<ul>
+<li><a href="mailto:{EMAIL}?subject={quote('海狸安管账号删除申请')}">申请删除账号及相关数据</a></li>
+<li><a href="mailto:{EMAIL}?subject={quote('海狸安管指定数据删除申请')}">申请删除指定数据并保留账号</a></li>
+</ul>
+<p>两类申请均发至 {EMAIL}。</p>
 <ol>
-<li>说明你要删除海狸安管账号，并告诉我们使用过的平台和登录方式（微信或 Apple）。如果记得账号昵称，也请一并提供。如果已无法登录，请在邮件中说明。</li>
-<li>客服会回复邮件，在核实你对账号的控制权后处理删除。昵称仅用于查找账号。请勿在邮件中发送密码、一次性登录码、账号令牌或推送令牌。</li>
+<li>请说明要删除整个账号还是指定数据。只删除指定数据时，请写明要移除哪些组件订阅、收件箱消息或通知设备绑定。</li>
+<li>请说明使用过的平台和登录方式（微信或 Apple）。如果记得账号昵称，也请一并提供。如果已无法登录，请在邮件中说明。</li>
+<li>客服会回复邮件，核实你对账号的控制权并确认删除范围。请勿在邮件中发送密码、一次性登录码、账号令牌或推送令牌。</li>
 <li>删除完成后，客服会通过邮件确认。</li>
 </ol>
 </div>
 
 <h2>会删除哪些数据</h2>
-<p>删除会永久移除账号及关联的登录标识、组件订阅与偏好、收件箱消息与已读状态、设备绑定和登录会话。删除对 Android、iOS、微信小程序和网页门户同时生效。</p>
+<p><strong>删除整个账号。</strong>我们会永久移除账号及关联的登录标识、组件订阅与偏好、收件箱消息与已读状态、设备绑定和登录会话。</p>
+<p><strong>删除指定数据。</strong>我们会移除申请中指定的数据，你仍可使用共享账号。</p>
+<p>删除适用于 Android、iOS、微信小程序和网页门户中的共享数据。</p>
 <p>支持邮件独立于账号保存。邮件的用途见<a href="/hyperits-security/zh/privacy/">隐私政策</a>。</p>""",
     ),
 }
