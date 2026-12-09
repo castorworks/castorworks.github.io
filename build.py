@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Writes the site's pages. Run it after changing the text below; the HTML it writes is what gets served."""
 from pathlib import Path
+from urllib.parse import quote
 
 EMAIL = "riclavaz@gmail.com"
 COPYRIGHT = "© 2026 Chongqing Hyperits Network Technology Co., Ltd."
@@ -24,7 +25,7 @@ PAGE = """<!doctype html>
 <nav>
 <a href="{support_url}"{support_current}>{support_label}</a>
 <a href="{privacy_url}"{privacy_current}>{privacy_label}</a>
-<span class="spacer"></span>
+{deletion_link}<span class="spacer"></span>
 <a href="{other_url}" lang="{other_lang}">{other_label}</a>
 </nav>
 {body}
@@ -141,6 +142,9 @@ HYPERITS_SECURITY_TEXT = {
         support_description="Help with Hyperits Security accounts, component subscriptions, and notifications.",
         privacy_title="Hyperits Security Privacy Policy",
         privacy_description="How Hyperits Security handles account, subscription, and device information.",
+        deletion_label="Delete Account",
+        deletion_title="Delete Your Hyperits Security Account and Data",
+        deletion_description="Request deletion of your Hyperits Security account and associated data by email, even after uninstalling the app.",
         support=f"""<h2>Getting started</h2>
 <p>Use <strong>Radar</strong> to browse public vulnerability notices. Sign in to save your subscriptions and sync your inbox across the app, WeChat Mini Program, and <a href="https://cve.holdon.work/">web portal</a>.</p>
 
@@ -156,6 +160,7 @@ HYPERITS_SECURITY_TEXT = {
 
 <h3>How do I delete my account?</h3>
 <p>While signed in on iPhone or iPad, open <strong>Settings → Delete Account</strong>. If asked to sign in again, use the same account, then return to Settings and confirm the deletion. This permanently removes your shared account, subscriptions, inbox, and linked devices and ends your sign-in sessions across the apps, Mini Program, and web portal.</p>
+<p>You can also <a href="/hyperits-security/account-deletion/">request account and data deletion without using the app</a>.</p>
 
 <div class="contact">
 <h2>Contact support</h2>
@@ -182,17 +187,37 @@ HYPERITS_SECURITY_TEXT = {
 
 <h2>Deleting your account</h2>
 <p>In the iPhone or iPad app, open <strong>Settings → Delete Account</strong>. If you are asked to sign in again, use the same account before confirming deletion. We delete the shared account and its subscriptions, inbox, and device registrations, and end its sign-in sessions. This applies across the apps, Mini Program, and web portal. Support correspondence is kept separately from the account. After deletion, if you used Sign in with Apple, follow <a href="https://support.apple.com/en-ie/102571">Apple’s instructions to stop using Sign in with Apple</a> for Hyperits Security.</p>
+<p>You can <a href="/hyperits-security/account-deletion/">request account and data deletion by email</a> even if you no longer have the app.</p>
 
 <div class="contact">
 <h2>Privacy contact</h2>
 <p>For questions about this policy or requests about your account data, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </div>""",
+        deletion=f"""<h2>Delete your Hyperits Security account and data</h2>
+<p>You can request deletion of your shared account by email, even after uninstalling the app.</p>
+
+<div class="contact">
+<h2>Request deletion by email</h2>
+<p><a href="mailto:{EMAIL}?subject={quote('Hyperits Security account deletion')}">Email an account deletion request</a> to {EMAIL}.</p>
+<ol>
+<li>Ask to delete your Hyperits Security account. Include your account nickname if you remember it, the platform you used, and whether you signed in with WeChat or Apple. If you can no longer sign in, mention that in your email.</li>
+<li>Support will reply to verify that you control the account before deleting it. Your nickname helps us locate the account. Leave passwords, one-time login codes, and account or push tokens out of your email.</li>
+<li>Support will confirm when your request is complete.</li>
+</ol>
+</div>
+
+<h2>What gets deleted</h2>
+<p>Deletion permanently removes your account and its linked sign-in identifiers, component subscriptions and preferences, inbox and read history, device registrations, and sign-in sessions. It applies across the Android and iOS apps, WeChat Mini Program, and web portal.</p>
+<p>Support correspondence is stored separately from your account. The <a href="/hyperits-security/privacy/">Privacy Policy</a> explains how we use this correspondence.</p>""",
     ),
     "zh": dict(
         app_name="海狸安管", lang="zh-Hans", tagline="关注你使用的组件，接收匹配的漏洞提醒",
         support_label="技术支持", privacy_label="隐私政策", other_label="English", other_lang="en",
         support_title="海狸安管技术支持", support_description="海狸安管账号、组件订阅与通知的使用帮助。",
         privacy_title="海狸安管隐私政策", privacy_description="了解海狸安管如何处理账号、订阅与设备信息。",
+        deletion_label="删除账号",
+        deletion_title="删除海狸安管账号及相关数据",
+        deletion_description="通过电子邮件申请删除海狸安管账号及相关数据，已卸载应用也可以发起申请。",
         support=f"""<h2>开始使用</h2>
 <p>在<strong>雷达</strong>浏览公开漏洞。登录后可保存订阅，并在客户端、微信小程序和<a href="https://cve.holdon.work/">网页门户</a>同步收件箱。</p>
 
@@ -208,6 +233,7 @@ HYPERITS_SECURITY_TEXT = {
 
 <h3>怎么删除账号？</h3>
 <p>在 iPhone 或 iPad 登录后，进入<strong>设置 → 删除账号</strong>。如果系统要求重新登录，请登录同一个账号，回到设置并确认删除。删除会永久移除客户端、小程序和网页门户共用的账号、订阅、收件箱与设备绑定，并结束该账号的登录会话。</p>
+<p>你也可以<a href="/hyperits-security/zh/account-deletion/">在应用之外申请删除账号及相关数据</a>。</p>
 
 <div class="contact">
 <h2>联系我们</h2>
@@ -234,11 +260,28 @@ HYPERITS_SECURITY_TEXT = {
 
 <h2>删除账号</h2>
 <p>在 iPhone 或 iPad 客户端，进入<strong>设置 → 删除账号</strong>。如果系统要求重新登录，请使用同一个账号后再确认删除。我们会删除共享账号及其订阅、收件箱与设备绑定，并结束该账号的登录会话。删除对客户端、小程序和网页门户同时生效。支持邮件独立于共享账号保存。如果你使用过 Apple 登录，删除后请按 <a href="https://support.apple.com/zh-cn/102571">Apple 的指引停止对海狸安管使用 Apple 登录</a>。</p>
+<p>即使已经卸载应用，你也可以<a href="/hyperits-security/zh/account-deletion/">发邮件申请删除账号及相关数据</a>。</p>
 
 <div class="contact">
 <h2>隐私联系渠道</h2>
 <p>如对本政策有疑问，或需要处理账号数据，请发邮件到 <a href="mailto:{EMAIL}">{EMAIL}</a>。</p>
 </div>""",
+        deletion=f"""<h2>删除海狸安管账号及相关数据</h2>
+<p>即使已经卸载应用，你也可以发邮件申请删除共享账号。</p>
+
+<div class="contact">
+<h2>发邮件申请删除</h2>
+<p><a href="mailto:{EMAIL}?subject={quote('海狸安管账号删除申请')}">发送账号删除申请</a>至 {EMAIL}。</p>
+<ol>
+<li>说明你要删除海狸安管账号，并告诉我们使用过的平台和登录方式（微信或 Apple）。如果记得账号昵称，也请一并提供。如果已无法登录，请在邮件中说明。</li>
+<li>客服会回复邮件，在核实你对账号的控制权后处理删除。昵称仅用于查找账号。请勿在邮件中发送密码、一次性登录码、账号令牌或推送令牌。</li>
+<li>删除完成后，客服会通过邮件确认。</li>
+</ol>
+</div>
+
+<h2>会删除哪些数据</h2>
+<p>删除会永久移除账号及关联的登录标识、组件订阅与偏好、收件箱消息与已读状态、设备绑定和登录会话。删除对 Android、iOS、微信小程序和网页门户同时生效。</p>
+<p>支持邮件独立于账号保存。邮件的用途见<a href="/hyperits-security/zh/privacy/">隐私政策</a>。</p>""",
     ),
 }
 
@@ -251,11 +294,17 @@ def write(path: str, content: str) -> None:
     file.write_text(content, encoding="utf-8")
 
 
-def write_app_pages(texts, roots, icon_url, *, support_suffix=""):
+def write_app_pages(texts, roots, icon_url, *, support_suffix="", deletion_suffix=""):
     suffixes = {"support": support_suffix, "privacy": "privacy/"}
+    if deletion_suffix:
+        suffixes["deletion"] = deletion_suffix
     for language, text in texts.items():
         other = "zh" if language == "en" else "en"
         for kind, suffix in suffixes.items():
+            deletion_link = ""
+            if deletion_suffix:
+                current = ' aria-current="page"' if kind == "deletion" else ""
+                deletion_link = f'<a href="{roots[language]}{deletion_suffix}"{current}>{text["deletion_label"]}</a>\n'
             write(roots[language] + suffix, PAGE.format(
                 lang=text["lang"], title=text[f"{kind}_title"], description=text[f"{kind}_description"],
                 app_name=text["app_name"], icon_url=icon_url,
@@ -264,12 +313,14 @@ def write_app_pages(texts, roots, icon_url, *, support_suffix=""):
                 support_current=' aria-current="page"' if kind == "support" else "",
                 privacy_url=roots[language] + "privacy/", privacy_label=text["privacy_label"],
                 privacy_current=' aria-current="page"' if kind == "privacy" else "",
+                deletion_link=deletion_link,
                 other_url=roots[other] + suffix, other_lang=text["other_lang"], other_label=text["other_label"],
             ))
 
 
 write_app_pages(TEXT, ROOTS, "/screenshoteasy/icon.png")
-write_app_pages(HYPERITS_SECURITY_TEXT, HYPERITS_SECURITY_ROOTS, "/hyperits-security/icon.png", support_suffix="support/")
+write_app_pages(HYPERITS_SECURITY_TEXT, HYPERITS_SECURITY_ROOTS, "/hyperits-security/icon.png",
+                support_suffix="support/", deletion_suffix="account-deletion/")
 
 (Path(__file__).parent / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
